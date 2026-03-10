@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Analyse des ventes</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+
+    <style>
+        canvas {
+            width: 700px !important;
+            height: 400px !important;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Tableau de bord des ventes</h1>
+
+    <h2>CA par produit</h2>
+    <canvas id="graphProduit"></canvas>
+
+    <h2>CA par région</h2>
+    <canvas id="graphRegion"></canvas>
+
+    <h2>CA par client</h2>
+    <canvas id="graphClient"></canvas>
+
+    <script>
+    fetch('stats.json') //premier r reçoit la boîte (la réponse du serveur).
+      .then(r => r.json())//Le deuxième r ouvre la boîte pour en extraire le contenu (.json())
+      .then(stats => { //.then attend que le "téléchargement" soit fini pour commencer la conversion en JSON.
+      // deuxième .then (celui avec stats) attend que la "conversion" soit finie pour utiliser les données.
+        new Chart(document.getElementById('graphProduit'), {
+          type: 'bar',
+          data: {
+            labels: Object.keys(stats.ca_produit),
+            datasets: [{
+              label: 'CA par produit (€)',
+              data: Object.values(stats.ca_produit),
+              backgroundColor: '#2563ff'
+            }]
+          }
+        });
+
+        new Chart(document.getElementById('graphRegion'), {
+          type: 'bar',
+          data: {
+            labels: Object.keys(stats.ca_region),
+            datasets: [{
+              label: 'CA par région (€)',
+              data: Object.values(stats.ca_region),
+              backgroundColor: '#16a34a'
+            }]
+          }
+        });
+
+        new Chart(document.getElementById('graphClient'), {
+          type: 'bar',
+          data: {
+            labels: Object.keys(stats.ca_client),
+            datasets: [{
+              label: 'CA par client (€)',
+              data: Object.values(stats.ca_client),
+              backgroundColor: '#e8440a'
+            }]
+          }
+        });
+
+      });
+    </script>
+
+</body>
+</html>
